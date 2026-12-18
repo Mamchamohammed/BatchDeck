@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import type { Execution, Preferences, ScriptConfig } from '../../shared/batch'
 
 export const stateFileName = 'batch-dashboard.json'
-export const seedMarkerName = '.batch-scripts-initialized'
+const seedMarkerName = '.batch-scripts-initialized'
 
 export function findLegacyProfile(appData: string, userData: string): string | undefined {
   const legacy = join(appData, 'multi-tools')

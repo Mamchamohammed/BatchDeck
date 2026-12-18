@@ -62,8 +62,7 @@ if (!app.requestSingleInstanceLock()) {
 
       const userData = app.getPath('userData')
       const directory = join(app.isPackaged ? userData : app.getAppPath(), 'scripts')
-      const defaults = app.isPackaged ? join(process.resourcesPath, 'default-scripts') : undefined
-      const library = new ScriptLibrary(directory, userData, defaults)
+      const library = new ScriptLibrary(directory, userData)
       nativeTheme.themeSource = library.state.preferences.theme
       const runner = registerBatchIpc(library, () => mainWindow, rendererUrl)
       let quitting = false

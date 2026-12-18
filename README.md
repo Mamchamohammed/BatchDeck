@@ -21,11 +21,11 @@ BatchDeck is a Windows desktop app for people who use `.bat` files to get everyd
 
 ## Get started on Windows
 
-1. Run `BatchDeck-1.0.0-setup.exe`. The setup wizard lets you choose who can use BatchDeck and where to install it.
+1. Run `BatchDeck-<version>-setup.exe`. The setup wizard lets you choose who can use BatchDeck and where to install it.
 2. Open BatchDeck and click **New script**, or click **Open scripts folder** and copy an existing `.bat` file into it. Click **Refresh** after adding files outside the app.
 3. Click **Run** on the script’s row. Select the script name to see its terminal output.
 
-Packaged builds use a writable scripts folder in your Windows user profile. The **Scripts folder** section in Settings shows its exact location. When running from source, BatchDeck reads the repository’s `scripts/` folder.
+The Windows installer starts each new user with an empty scripts folder in their Windows profile. The **Scripts folder** section in Settings shows its exact location. When running from source, BatchDeck reads the repository’s `scripts/` folder. Those development scripts are excluded from packaged builds.
 
 ### Arguments and prompts
 

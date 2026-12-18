@@ -1,5 +1,4 @@
 import {
-  copyFileSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -10,14 +9,12 @@ import {
   unlinkSync,
   writeFileSync
 } from 'node:fs'
-import { constants } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { Execution, Preferences, ScriptConfig, ScriptDraft } from '../../shared/batch'
 
 import { encodeContents, readContents } from './script-encoding'
 import {
   readState,
-  seedMarkerName,
   stagingPath,
   stateFileName,
   writeAtomic,
@@ -55,26 +52,10 @@ export class ScriptLibrary {
   private readonly statePath: string
   private files = new Map<string, string>()
 
-  constructor(directory: string, userData: string, defaults?: string) {
+  constructor(directory: string, userData: string) {
     mkdirSync(directory, { recursive: true })
     this.directory = realpathSync(directory)
     this.statePath = join(userData, stateFileName)
-    const seedMarker = join(userData, seedMarkerName)
-    if (defaults && !existsSync(seedMarker)) {
-      for (const entry of readdirSync(defaults, { withFileTypes: true })) {
-        if (!entry.isFile() || !isBatch(entry.name)) continue
-        try {
-          copyFileSync(
-            join(defaults, entry.name),
-            join(this.directory, entry.name),
-            constants.COPYFILE_EXCL
-          )
-        } catch (error) {
-          if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
-        }
-      }
-      writeFileSync(seedMarker, '')
-    }
     this.state = readState(this.statePath)
     this.refresh()
   }
