@@ -1,0 +1,50 @@
+@layer components {
+  .terminal-header {
+    @apply flex min-h-12 flex-wrap items-center justify-between gap-2 px-4 py-2;
+  }
+  .terminal-header > div:first-child {
+    @apply flex-1;
+  }
+  .terminal-filename {
+    @apply truncate border-l border-line pl-2.5 font-mono text-[11px] text-muted;
+  }
+  .terminal-select {
+    @apply h-7;
+  }
+  .terminal-viewport {
+    @apply h-43 overflow-auto border-y border-line bg-terminal-surface px-4 py-3 font-mono text-xs leading-relaxed text-terminal-foreground;
+  }
+  .terminal-empty {
+    @apply text-muted;
+  }
+  .terminal-empty span {
+    @apply mr-1;
+  }
+  .terminal-input {
+    @apply space-y-2 border-b border-line px-4 py-3;
+  }
+  .terminal-input-row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .terminal-input-field {
+    @apply min-w-48 flex-1 font-mono;
+  }
+  .terminal-footer {
+    @apply flex min-h-10 flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 text-[11px] text-muted;
+  }
+  .terminal-footer dl {
+    @apply flex gap-1.5;
+  }
+  .terminal-footer dd {
+    @apply font-mono text-terminal-detail tabular-nums;
+  }
+  .terminal-idle {
+    @apply text-stopped-foreground;
+  }
+}
+
+@media (max-width: 900px) {
+  .terminal-filename {
+    @apply hidden;
+  }
+}

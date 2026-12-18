@@ -1,0 +1,43 @@
+@layer components {
+  .select-field {
+    @apply relative flex h-8 min-w-0 items-center rounded-md border border-line bg-control text-xs text-muted;
+  }
+  .select-field:focus-within {
+    @apply border-accent;
+  }
+  .select-field select {
+    @apply h-full w-full appearance-none rounded-md pr-7 pl-2.5 text-bright focus:outline-none;
+  }
+  .select-field option {
+    @apply bg-panel text-bright;
+  }
+  .select-field .glyph {
+    @apply pointer-events-none absolute right-2.5 text-[9px];
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    .select-field select,
+    .select-field select::picker(select) {
+      appearance: base-select;
+    }
+    .select-field select {
+      @apply inline-flex items-center border-0 bg-transparent py-0;
+    }
+    .select-field select::picker-icon {
+      display: none;
+    }
+    .select-field select::picker(select) {
+      @apply mt-1 rounded-lg border border-line bg-panel p-1 text-bright shadow-xl;
+    }
+    .select-field option {
+      @apply min-h-8 cursor-pointer rounded-md px-2.5 py-1.5;
+    }
+    .select-field option:checked {
+      @apply bg-selected-background text-picker-selected;
+    }
+    .select-field option:hover,
+    .select-field option:focus-visible {
+      @apply bg-picker-hover;
+    }
+  }
+}

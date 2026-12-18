@@ -1,0 +1,182 @@
+@layer components {
+  .app-shell {
+    @apply grid min-h-screen grid-cols-[216px_minmax(0,1fr)];
+  }
+  .sidebar {
+    @apply sticky top-0 flex h-screen flex-col border-r border-line bg-sidebar px-4 py-6;
+  }
+  .app-brand {
+    @apply mb-11 flex items-center gap-3 px-2;
+  }
+  .brand-icon {
+    @apply size-10 shrink-0 object-contain;
+  }
+  .brand-name {
+    @apply text-[15px] font-semibold tracking-tight whitespace-nowrap;
+  }
+  .sidebar-nav {
+    @apply flex flex-col gap-1;
+  }
+  .nav-label {
+    @apply mb-2 px-3 text-[10px] font-semibold tracking-[0.15em] text-muted uppercase;
+  }
+  .nav-button {
+    @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left font-medium text-muted transition-colors hover:bg-hover-fill/5 hover:text-bright;
+  }
+  .nav-button.nav-active {
+    @apply bg-selected-background text-nav-selected;
+  }
+  .nav-active .glyph {
+    @apply text-accent;
+  }
+  .sidebar-bottom {
+    @apply mt-auto border-t border-line pt-4;
+  }
+  .folder-button {
+    @apply flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-muted hover:bg-hover-fill/5 hover:text-bright;
+  }
+  .folder-button .glyph:last-child {
+    @apply ml-auto text-[11px];
+  }
+
+  .workspace {
+    @apply mx-auto w-full max-w-[1600px] px-8 pt-8 pb-7;
+  }
+  .page-heading {
+    @apply mb-7 flex items-end justify-between gap-4;
+  }
+  .page-heading h1 {
+    @apply text-[30px] leading-tight font-semibold tracking-[-0.035em];
+  }
+  .page-heading p {
+    @apply mt-2 text-sm text-muted;
+  }
+  .page-actions {
+    @apply flex shrink-0 flex-wrap items-center gap-2.5;
+  }
+
+  .error-banner {
+    @apply mb-5 flex items-center gap-2.5 rounded-lg border border-danger/30 bg-danger/10 px-3 py-1.5 text-danger;
+  }
+  .error-banner .icon-button {
+    @apply ml-auto;
+  }
+
+  .dashboard-content {
+    @apply space-y-5;
+  }
+
+  .stats {
+    @apply grid grid-cols-3 gap-4;
+  }
+  .stat-card {
+    @apply flex min-w-0 flex-col gap-3 p-4;
+  }
+  .stat-label {
+    @apply flex items-center gap-2.5 text-[13px] font-medium text-muted;
+  }
+  .stat-icon {
+    @apply grid size-8 shrink-0 place-items-center rounded-lg;
+  }
+  .stat-icon .glyph {
+    @apply text-[14px];
+  }
+  .stat-icon.violet {
+    @apply bg-accent/13 text-accent;
+  }
+  .stat-icon.green {
+    @apply bg-success/12 text-success;
+  }
+  .stat-icon.red {
+    @apply bg-danger/12 text-danger;
+  }
+  .stat-value {
+    @apply text-[27px] leading-none font-semibold tabular-nums;
+  }
+
+  .settings-panel {
+    @apply space-y-4 p-5;
+  }
+  .setting-row {
+    @apply flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3 text-sm text-muted;
+  }
+  .setting-row code {
+    @apply min-w-0 text-xs [overflow-wrap:anywhere];
+  }
+}
+
+@media (max-width: 1050px) {
+  .app-shell {
+    @apply grid-cols-[178px_minmax(0,1fr)];
+  }
+  .workspace {
+    @apply px-5;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    @apply block;
+  }
+  .sidebar {
+    @apply static h-auto flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 border-r-0 border-b px-4 py-2.5;
+  }
+  .app-brand {
+    @apply m-0 p-0;
+  }
+  .brand-icon {
+    @apply size-8;
+  }
+  .brand-name {
+    @apply text-[13px];
+  }
+  .sidebar-nav {
+    @apply flex-row;
+  }
+  .nav-label,
+  .sidebar-bottom {
+    @apply hidden;
+  }
+  .nav-button {
+    @apply w-auto gap-1.5 px-2 py-1.5 text-xs;
+  }
+  .nav-button .glyph {
+    @apply text-xs;
+  }
+  .workspace {
+    @apply px-3.5 pt-5;
+  }
+  .page-heading {
+    @apply mb-5;
+  }
+  .page-heading h1 {
+    @apply text-2xl;
+  }
+  .page-heading p {
+    @apply text-xs;
+  }
+  .page-actions {
+    @apply gap-1.5;
+  }
+  .page-actions .button {
+    @apply px-2.5;
+  }
+  .stats {
+    @apply gap-2;
+  }
+  .stat-card {
+    @apply gap-2 p-2.5;
+  }
+  .stat-label {
+    @apply gap-1.5 text-[11px];
+  }
+  .stat-icon {
+    @apply size-6;
+  }
+  .stat-icon .glyph {
+    @apply text-xs;
+  }
+  .stat-value {
+    @apply text-[22px];
+  }
+}

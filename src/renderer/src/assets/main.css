@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import './dashboard.css';
+@import './select.css';
+@import './scripts.css';
+@import './terminal.css';
+@import './forms.css';
+
+@layer base {
+  body {
+    @apply m-0 bg-canvas font-sans text-sm text-bright antialiased;
+  }
+  button,
+  select,
+  summary {
+    @apply cursor-pointer;
+  }
+  button:disabled,
+  select:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  input[type='checkbox'] {
+    @apply size-4 accent-accent;
+  }
+}
+
+@layer components {
+  .glyph {
+    font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets';
+    font-style: normal;
+    line-height: 1;
+    font-size: 1rem;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .button {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors;
+  }
+  .button .glyph {
+    @apply text-[13px];
+  }
+  .button-primary {
+    @apply border-primary-button bg-primary-button text-on-primary enabled:hover:bg-primary-hover;
+  }
+  .button-secondary {
+    @apply border-line bg-secondary-button text-bright enabled:hover:border-secondary-border-hover enabled:hover:bg-secondary-hover;
+  }
+  .button-danger {
+    @apply border-danger-hover bg-danger-button text-white enabled:hover:bg-danger-hover;
+  }
+  .icon-button {
+    @apply inline-grid size-8 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-hover-fill/8 hover:text-bright;
+  }
+  .icon-button .glyph {
+    @apply text-[14px];
+  }
+  .icon-button.run-action {
+    @apply bg-accent/13 text-run-foreground enabled:hover:bg-accent/25;
+  }
+  .icon-button.stop-action {
+    @apply bg-danger/12 text-danger enabled:hover:bg-danger/25;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-panel;
+  }
+
+  .section-title {
+    @apply shrink-0 text-[15px] font-semibold;
+  }
+
+  .status {
+    @apply inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] leading-5 font-semibold whitespace-nowrap;
+  }
+  .status i {
+    @apply size-1.5 shrink-0 rounded-full bg-current;
+  }
+  .status-running {
+    @apply bg-success/10 text-success;
+  }
+  .status-stopped {
+    @apply bg-stopped-background text-stopped-foreground;
+  }
+  .status-failed {
+    @apply bg-danger/10 text-danger;
+  }
+  .status-completed {
+    @apply bg-completed-background text-completed-foreground;
+  }
+}

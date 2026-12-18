@@ -1,0 +1,102 @@
+@theme {
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+  --color-canvas: #10121a;
+  --color-sidebar: #141621;
+  --color-panel: #181b27;
+  --color-line: #2a2e40;
+  --color-bright: #f1f2fa;
+  --color-muted: #a0a8bd;
+  --color-accent: #a19aff;
+  --color-success: #62e3af;
+  --color-danger: #ff879c;
+  --color-primary-button: #a8a2ff;
+  --color-primary-hover: #c3beff;
+  --color-on-primary: #161128;
+  --color-secondary-button: #1d2030;
+  --color-secondary-border-hover: #454c67;
+  --color-secondary-hover: #252a3e;
+  --color-danger-button: #873447;
+  --color-danger-hover: #a94357;
+  --color-hover-fill: #ffffff;
+  --color-run-foreground: #c1bbff;
+  --color-stopped-background: #282d40;
+  --color-stopped-foreground: #b7bfd3;
+  --color-completed-background: #213449;
+  --color-completed-foreground: #96cafd;
+  --color-control: #131621;
+  --color-selected-background: #292441;
+  --color-picker-selected: #d3ccff;
+  --color-picker-hover: #343950;
+  --color-terminal-surface: #10131d;
+  --color-terminal-foreground: #d9dfed;
+  --color-terminal-detail: #d6dbeb;
+  --color-modal-overlay: #090a12;
+  --color-form-label: #d6daeb;
+  --color-field-surface: #111420;
+  --color-nav-selected: #c8bfff;
+  --color-counter-background: #202435;
+  --color-table-heading: #151824;
+  --color-row-hover: #202335;
+  --color-row-selected: #1d2031;
+  --color-row-marker: #9e95ff;
+  --color-file-border: #333653;
+  --color-file-background: #252844;
+  --color-file-foreground: #b6aeff;
+  --color-menu-surface: #232737;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --color-canvas: #f5f7fb;
+      --color-sidebar: #f0f2fa;
+      --color-panel: #ffffff;
+      --color-line: #d5dbea;
+      --color-bright: #18223a;
+      --color-muted: #535f76;
+      --color-accent: #5440b1;
+      --color-success: #086444;
+      --color-danger: #a72448;
+      --color-primary-button: #5844b7;
+      --color-primary-hover: #473396;
+      --color-on-primary: #ffffff;
+      --color-secondary-button: #f4f5fb;
+      --color-secondary-border-hover: #a2acc4;
+      --color-secondary-hover: #e7eaf4;
+      --color-danger-button: #a72448;
+      --color-danger-hover: #841638;
+      --color-hover-fill: #243d76;
+      --color-run-foreground: #4e3ba4;
+      --color-stopped-background: #edf0f6;
+      --color-stopped-foreground: #47536c;
+      --color-completed-background: #e7f1ff;
+      --color-completed-foreground: #235887;
+      --color-control: #f7f8fc;
+      --color-selected-background: #ece8ff;
+      --color-picker-selected: #452d9a;
+      --color-picker-hover: #e4e9f6;
+      --color-terminal-surface: #f8fafd;
+      --color-terminal-foreground: #25324d;
+      --color-terminal-detail: #25324d;
+      --color-modal-overlay: #424c66;
+      --color-form-label: #36425d;
+      --color-field-surface: #f8f9fd;
+      --color-nav-selected: #432b90;
+      --color-counter-background: #eef1f8;
+      --color-table-heading: #f4f6fb;
+      --color-row-hover: #f0f3fa;
+      --color-row-selected: #eef0ff;
+      --color-row-marker: #6353c6;
+      --color-file-border: #d6d4ef;
+      --color-file-background: #edeafb;
+      --color-file-foreground: #5341a4;
+      --color-menu-surface: #ffffff;
+    }
+  }
+}
