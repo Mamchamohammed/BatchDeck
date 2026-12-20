@@ -33,6 +33,7 @@ export interface Dashboard {
   revision: number
   supportsScriptInput: boolean
   directory: string
+  directoryError: string
   scripts: Script[]
   failedExecutions: number
   preferences: Preferences
@@ -69,6 +70,7 @@ export const channels = {
   output: 'batch:output',
   preferences: 'batch:preferences',
   openFolder: 'batch:open-folder',
+  changeFolder: 'batch:change-folder',
   changed: 'batch:changed',
   outputChanged: 'batch:output-changed'
 } as const
@@ -87,6 +89,7 @@ export interface BatchApi {
   output(name: string): Promise<ScriptOutput | null>
   preferences(preferences: Preferences): Promise<void>
   openFolder(): Promise<void>
+  changeFolder(action: 'choose' | 'reset'): Promise<void>
   onChanged(callback: (dashboard: Dashboard) => void): () => void
   onOutput(callback: (output: ScriptOutput) => void): () => void
 }

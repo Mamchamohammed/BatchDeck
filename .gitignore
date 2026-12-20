@@ -5,3 +5,4 @@ out
 .eslintcache
 *.log*
 scripts
+push-versioning.txt

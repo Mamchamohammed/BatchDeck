@@ -1,4 +1,4 @@
-import { ipcMain, nativeTheme, shell, type BrowserWindow } from 'electron'
+import { dialog, ipcMain, nativeTheme, shell, type BrowserWindow } from 'electron'
 import { channels, type Dashboard, type Preferences, type ScriptDraft } from '../../shared/batch'
 import { ScriptLibrary } from './script-library'
 import { ScriptRunner } from './script-runner'
@@ -52,6 +52,7 @@ export function registerBatchIpc(
     revision,
     supportsScriptInput: true,
     directory: library.directory,
+    directoryError: library.directoryError,
     scripts: runner.names().map((name) => ({
       name,
       ...library.config(name),
@@ -145,6 +146,17 @@ export function registerBatchIpc(
   register(channels.openFolder, async () => {
     const error = await shell.openPath(library.directory)
     if (error) throw new Error(error)
+  })
+  register(channels.changeFolder, async (action) => {
+    if (action === 'reset') return runner.changeFolder()
+    const parent = window()
+    if (action !== 'choose' || !parent) throw new Error('Invalid folder selection.')
+    const result = await dialog.showOpenDialog(parent, {
+      title: 'Choose scripts folder',
+      defaultPath: library.directoryError ? undefined : library.directory,
+      properties: ['openDirectory']
+    })
+    if (!result.canceled && result.filePaths[0]) runner.changeFolder(result.filePaths[0])
   })
   return runner
 }

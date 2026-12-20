@@ -64,6 +64,15 @@ export class ScriptRunner {
     if (this.active.has(scriptKey(name))) throw new Error('Stop this script before changing it.')
   }
 
+  changeFolder(path?: string): void {
+    if (this.active.size || this.shuttingDown) {
+      throw new Error('Stop all running scripts before changing the scripts folder.')
+    }
+    this.library.changeDirectory(path)
+    this.prune()
+    this.changed()
+  }
+
   output(name: string): ScriptOutput | null {
     this.prune()
     const id = this.execution(name)?.id

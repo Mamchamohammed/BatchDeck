@@ -1,7 +1,6 @@
 import {
   existsSync,
   lstatSync,
-  mkdirSync,
   readFileSync,
   readdirSync,
   realpathSync,
@@ -13,9 +12,11 @@ import { dirname, join } from 'node:path'
 import type { Execution, Preferences, ScriptConfig, ScriptDraft } from '../../shared/batch'
 
 import { encodeContents, readContents } from './script-encoding'
+import { resolveScriptsDirectory } from './scripts-directory'
 import {
   readState,
   stagingPath,
+  stateForFolder,
   stateFileName,
   writeAtomic,
   writeState,
@@ -47,25 +48,63 @@ function isBatch(name: string): boolean {
 }
 
 export class ScriptLibrary {
-  readonly directory: string
+  directory: string
+  directoryError = ''
   readonly state: LibraryState
   private readonly statePath: string
   private files = new Map<string, string>()
 
-  constructor(directory: string, userData: string) {
-    mkdirSync(directory, { recursive: true })
-    this.directory = realpathSync(directory)
+  constructor(
+    private readonly defaultDirectory: string,
+    userData: string,
+    private readonly setupDirectory?: string
+  ) {
     this.statePath = join(userData, stateFileName)
-    this.state = readState(this.statePath)
-    this.refresh()
+    const saved = readState(this.statePath)
+    const initial = setupDirectory ?? defaultDirectory
+    this.directory = saved.setupDirectory === initial && saved.directory ? saved.directory : initial
+    try {
+      this.refresh()
+    } catch {
+      // Keep Settings reachable if a saved drive is disconnected or access changed.
+      this.directoryError =
+        'Scripts folder unavailable. Reconnect it and refresh, or choose another folder in Settings.'
+    }
+    this.state = stateForFolder(saved, this.directory, defaultDirectory, initial)
   }
 
   refresh(): void {
-    this.files = new Map(
-      readdirSync(this.directory, { withFileTypes: true })
+    this.loadDirectory(this.directory)
+  }
+
+  changeDirectory(path = this.defaultDirectory): void {
+    this.loadDirectory(path, true)
+  }
+
+  private loadDirectory(path: string, persist = false): void {
+    const directory = resolveScriptsDirectory(
+      path,
+      this.defaultDirectory,
+      this.setupDirectory !== undefined
+    )
+    const files = new Map(
+      readdirSync(directory, { withFileTypes: true })
         .filter((entry) => entry.isFile() && isBatch(entry.name))
         .map(({ name }) => [scriptKey(name), name])
     )
+    if (persist) {
+      this.commit(
+        stateForFolder(
+          this.state,
+          directory,
+          this.defaultDirectory,
+          this.setupDirectory ?? this.defaultDirectory
+        )
+      )
+    }
+    this.directory = directory
+    this.files = files
+    this.directoryError = ''
   }
 
   names(): string[] {
@@ -97,6 +136,7 @@ export class ScriptLibrary {
   }
 
   save(draft: ScriptDraft, editing: boolean): void {
+    if (this.directoryError) throw new Error(this.directoryError)
     const { name, contents, category, args, cwd } = draft
     validateName(name)
     const key = scriptKey(name)

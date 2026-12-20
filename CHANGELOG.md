@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.1.0]
+
+- Choose a scripts folder during setup or change it later in Settings. The default remains `scripts\` beside `BatchDeck.exe`.
+- Switch folders without moving files. BatchDeck remembers each folder's script settings and execution history separately.
+
 ## [1.0.2]
 
 - BatchDeck now creates an empty `scripts\` folder beside `BatchDeck.exe` on a fresh install.

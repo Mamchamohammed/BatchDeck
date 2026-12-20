@@ -6,6 +6,7 @@ import windowsIcon from '../../build/batchdeck.ico?asset'
 import { registerBatchIpc } from './batch/ipc'
 import { ScriptLibrary } from './batch/script-library'
 import { findLegacyProfile } from './batch/storage'
+import { readSetupDirectory } from './batch/scripts-directory'
 
 const rendererFile = join(__dirname, '../renderer/index.html')
 const devUrl = is.dev ? process.env.ELECTRON_RENDERER_URL : undefined
@@ -63,7 +64,12 @@ if (!app.requestSingleInstanceLock()) {
       const userData = app.getPath('userData')
       const installedRoot = process.platform === 'win32' ? dirname(process.execPath) : userData
       const directory = join(app.isPackaged ? installedRoot : app.getAppPath(), 'scripts')
-      const library = new ScriptLibrary(directory, userData)
+      const installed = app.isPackaged && process.platform === 'win32'
+      const library = new ScriptLibrary(
+        directory,
+        userData,
+        installed ? readSetupDirectory(installedRoot) : undefined
+      )
       nativeTheme.themeSource = library.state.preferences.theme
       const runner = registerBatchIpc(library, () => mainWindow, rendererUrl)
       let quitting = false

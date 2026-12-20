@@ -13,11 +13,33 @@ export function findLegacyProfile(appData: string, userData: string): string | u
   return !hasBatchData(userData) && hasBatchData(legacy) ? legacy : undefined
 }
 
-export interface LibraryState {
+export interface FolderState {
   configs: Record<string, ScriptConfig>
   executions: Record<string, Execution>
   failedExecutions: number
+}
+
+export interface LibraryState extends FolderState {
+  directory?: string
+  setupDirectory?: string
+  otherFolders?: Record<string, FolderState>
   preferences: Preferences
+}
+
+export function stateForFolder(
+  state: LibraryState,
+  directory: string,
+  defaultDirectory: string,
+  setupDirectory: string
+): LibraryState {
+  const previous = (state.directory ?? defaultDirectory).toLowerCase()
+  const next = directory.toLowerCase()
+  const otherFolders = { ...state.otherFolders }
+  const { configs, executions, failedExecutions } = state
+  otherFolders[previous] = { configs, executions, failedExecutions }
+  const folder = otherFolders[next] ?? { configs: {}, executions: {}, failedExecutions: 0 }
+  delete otherFolders[next]
+  return { ...folder, directory, setupDirectory, otherFolders, preferences: state.preferences }
 }
 
 export function stagingPath(file: string): string {

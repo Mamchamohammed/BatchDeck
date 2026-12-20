@@ -25,7 +25,11 @@ BatchDeck is a Windows desktop app for people who use `.bat` files to get everyd
 2. Open BatchDeck and click **New script**, or click **Open scripts folder** and copy an existing `.bat` file into it. Click **Refresh** after adding files outside the app.
 3. Click **Run** on the script’s row. Select the script name to see its terminal output.
 
-The Windows installer creates an empty `scripts/` folder next to `BatchDeck.exe`. Choose a writable install location if you want to edit scripts in the app. The **Scripts folder** section in Settings shows the exact path. When running from source, BatchDeck reads the repository’s `scripts/` folder. Those development scripts are excluded from packaged builds.
+On the **Choose scripts folder** step, keep the default `scripts/` beside `BatchDeck.exe` or browse to an existing folder. For a shared installation, this choice applies to all users initially. Choose a writable folder to edit scripts in the app.
+
+To switch later, stop any running scripts and open **Settings → Scripts folder → Change folder**. BatchDeck immediately lists the selected folder’s `.bat` files and remembers your choice for your account. **Use default** returns to `scripts/` beside the executable. Switching folders leaves files in place and keeps each folder’s script settings and execution history separate.
+
+When running from source, the default is the repository’s `scripts/` folder. Development scripts are excluded from packaged builds.
 
 If you used an older version, copy the scripts you want to keep using from its user-profile folder into the new `scripts/` folder.
 

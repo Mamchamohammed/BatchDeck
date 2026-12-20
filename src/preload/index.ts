@@ -22,6 +22,7 @@ const api: BatchApi = {
   output: (name) => ipcRenderer.invoke(channels.output, name),
   preferences: (preferences) => ipcRenderer.invoke(channels.preferences, preferences),
   openFolder: () => ipcRenderer.invoke(channels.openFolder),
+  changeFolder: (action) => ipcRenderer.invoke(channels.changeFolder, action),
   onChanged: (callback) => subscribe(channels.changed, callback),
   onOutput: (callback) => subscribe(channels.outputChanged, callback)
 }

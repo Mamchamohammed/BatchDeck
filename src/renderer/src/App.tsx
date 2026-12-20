@@ -31,6 +31,12 @@ export default function App(): React.JSX.Element {
           createScript={view.createScript}
         />
 
+        {dashboard?.directoryError && (
+          <div className="error-banner" role="alert">
+            <Icon name="warning" />
+            <span>{dashboard.directoryError}</span>
+          </div>
+        )}
         {error && (
           <div className="error-banner" role="alert">
             <Icon name="warning" />
@@ -56,6 +62,9 @@ export default function App(): React.JSX.Element {
         ) : section === 'Settings' ? (
           <Settings
             directory={dashboard.directory}
+            running={view.running > 0}
+            reportError={view.reportError}
+            dismissError={view.dismissError}
             preferences={dashboard.preferences}
             saving={view.savingPrefs}
             updatePreferences={(preferences) => void view.updatePreferences(preferences)}
