@@ -21,11 +21,13 @@ BatchDeck is a Windows desktop app for people who use `.bat` files to get everyd
 
 ## Get started on Windows
 
-1. Run `BatchDeck-<version>-setup.exe`. The setup wizard lets you choose who can use BatchDeck and where to install it.
+1. Download and run `BatchDeck-<version>-setup.exe` from [GitHub Releases](https://github.com/Mamchamohammed/BatchDeck/releases/latest). The setup wizard lets you choose who can use BatchDeck and where to install it.
 2. Open BatchDeck and click **New script**, or click **Open scripts folder** and copy an existing `.bat` file into it. Click **Refresh** after adding files outside the app.
 3. Click **Run** on the script’s row. Select the script name to see its terminal output.
 
-The Windows installer starts each new user with an empty scripts folder in their Windows profile. The **Scripts folder** section in Settings shows its exact location. When running from source, BatchDeck reads the repository’s `scripts/` folder. Those development scripts are excluded from packaged builds.
+The Windows installer creates an empty `scripts/` folder next to `BatchDeck.exe`. Choose a writable install location if you want to edit scripts in the app. The **Scripts folder** section in Settings shows the exact path. When running from source, BatchDeck reads the repository’s `scripts/` folder. Those development scripts are excluded from packaged builds.
+
+If you used an older version, copy the scripts you want to keep using from its user-profile folder into the new `scripts/` folder.
 
 ### Arguments and prompts
 
@@ -42,9 +44,22 @@ npm ci
 npm run dev
 ```
 
-Build the Windows installer with `npm run build:win`. The installer is written to `dist/`. The unpacked build is in `dist/win-unpacked/`. Keep that folder together if you move the unpacked app.
+Build the Windows installer with `npm run build:win`. The installer is written to `dist/`. To use the unpacked build, copy the entire `dist/win-unpacked/` folder to a permanent location before adding scripts. The build can replace its output folder.
 
 Run `npm run typecheck` and `npm run lint` to check changes before building.
+
+## Publish a Windows release
+
+The [release workflow](.github/workflows/release.yml) runs when you push a stable `vMAJOR.MINOR.PATCH` tag. It checks both package files and the [changelog](CHANGELOG.md), runs lint and type checks, builds the x64 installer, and publishes it with that version's notes. Only the publish job has write access. It uses GitHub's built-in token.
+
+For the first release, commit and push the 1.0.2 changes including the workflow, then run
+
+```powershell
+git tag -a v1.0.2 -m "BatchDeck 1.0.2"
+git push origin v1.0.2
+```
+
+For later releases, collect changes under `## [Unreleased]`. Run `npm version patch --no-git-tag-version` (or use `minor` or `major`) to update both package files. Move the notes under a new heading such as `## [1.0.3]`. Commit and push the changes, then repeat the tag commands with the new version.
 
 ### Project layout
 

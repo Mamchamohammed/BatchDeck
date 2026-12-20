@@ -1,7 +1,7 @@
 {
   "name": "batchdeck",
   "productName": "BatchDeck",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Run and manage Windows batch scripts.",
   "main": "./out/main/index.js",
   "author": "example.com",

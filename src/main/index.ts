@@ -1,5 +1,5 @@
 import { app, BrowserWindow, dialog, nativeTheme } from 'electron'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import windowsIcon from '../../build/batchdeck.ico?asset'
@@ -41,7 +41,7 @@ function createWindow(): void {
   else void window.loadFile(rendererFile)
 }
 
-// Upgrades can keep using the same writable scripts and settings directory.
+// Keep the existing settings profile on upgrade.
 if (!app.commandLine.hasSwitch('user-data-dir')) {
   const legacy = findLegacyProfile(app.getPath('appData'), app.getPath('userData'))
   if (legacy) app.setPath('userData', legacy)
@@ -61,7 +61,8 @@ if (!app.requestSingleInstanceLock()) {
       app.on('browser-window-created', (_, window) => optimizer.watchWindowShortcuts(window))
 
       const userData = app.getPath('userData')
-      const directory = join(app.isPackaged ? userData : app.getAppPath(), 'scripts')
+      const installedRoot = process.platform === 'win32' ? dirname(process.execPath) : userData
+      const directory = join(app.isPackaged ? installedRoot : app.getAppPath(), 'scripts')
       const library = new ScriptLibrary(directory, userData)
       nativeTheme.themeSource = library.state.preferences.theme
       const runner = registerBatchIpc(library, () => mainWindow, rendererUrl)
